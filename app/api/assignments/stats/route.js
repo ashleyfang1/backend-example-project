@@ -1,3 +1,5 @@
+import { sql } from '@/lib/db';
+import _ from 'lodash';
 export async function GET() {
     const assignments = await sql`
         SELECT * FROM assignments
