@@ -5,8 +5,8 @@ export async function GET() {
     
     const total = _.size(assignments);
     const completed = _.size(_.filter(assignments, { is_finished: true }));
-    const unfinished = const unfinished = _.size(_.reject(assignments, { is_finished: true }));
-    const percentCompleted =
+    const unfinished = _.size(_.reject(assignments, { is_finished: true }));
+    const percentCompleted = total === 0 ? 0 : _.round(completed / total * 100, 2);
 
     return Response.json({
         total: total,
