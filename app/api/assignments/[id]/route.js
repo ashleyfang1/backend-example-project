@@ -2,6 +2,9 @@ import _ from 'lodash';
 import { sql } from '@/lib/db';
 import { readJson, error, isValidId } from '@/lib/utils';
 
+//having this handler named [id] lets us work with one specific assignment for example /api/assignments/2
+//the id corresponds to the id column in the database
+
 export async function GET(request, { params }) {
     const { id } = await params;
     const assignmentId = Number(id);
